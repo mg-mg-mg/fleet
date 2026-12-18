@@ -6,7 +6,7 @@ Fleet is for contract factory operators and smart wallet developers who need to 
 
 ## See it in 30 seconds
 
-Open [the static replay](index.html) in a browser. The page starts at the final state. Select **Replay 30s** or step through the timeline.
+Open the hosted replay at **https://mg-mg-mg.github.io/fleet/** (same files as [index.html](index.html)). The page opens on the single upgrade transaction. Select **Replay 30s** or step through the timeline.
 
 | Replay time | What to look for |
 | --- | --- |
