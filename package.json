@@ -4,6 +4,9 @@
   "scripts": {
     "build": "bun scripts/build.ts",
     "build:web": "bun build web/main.ts --outfile web/app.js --target browser",
+    "sync": "bun scripts/sync-web.ts && bun run build:web",
+    "readme": "bun scripts/readme.ts",
+    "refresh": "bun run demo --fresh && bun run compare && bun run verify && bun run readme && bun run sync",
     "test:rust": "bun run build && cargo test --workspace",
     "test": "bun test && bun run test:rust",
     "typecheck": "GOMAXPROCS=1 tsc --noEmit --singleThreaded",

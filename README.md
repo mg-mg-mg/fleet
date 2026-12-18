@@ -1,6 +1,6 @@
 # Fleet — One Upgrade. Every Vault. Your Right to Exit.
 
-Three independent Soroban vaults switched from V1 to V2 in [one testnet transaction](https://stellar.expert/explorer/testnet/tx/45dee4dd73737b414e302ef9e0fe7949a198a2ca13bb3db23a87db598b6fa2ca). Before the switch, the user in C withdrew 100 test XLM. A and B kept their balances and used a function that only exists in V2.
+Three independent Soroban vaults switched from V1 to V2 in [one testnet transaction](#confirmed-transactions). Before the switch, the user in C withdrew 100 test XLM. A and B kept their balances and used a function that only exists in V2.
 
 Fleet is for contract factory operators and smart wallet developers who need to change code across many instances. A sequential rollout can leave some instances running old code. A shared [CAP-85 executable reference](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md) changes the whole group together, giving its owner substantial power. Fleet puts a fixed delay and a public proposal in front of that power.
 
@@ -25,7 +25,7 @@ bun install --frozen-lockfile
 bun run verify
 ```
 
-The verifier uses [public Stellar testnet RPC](https://soroban-testnet.stellar.org). It reads `evidence/deploy.json` and `evidence/demo.json` and writes `evidence/verify.json` on success. It never signs or submits a transaction. Missing or expired records cause a failing exit.
+The verifier uses [public Stellar testnet RPC](https://soroban-testnet.stellar.org). It reads `evidence/deploy.json`, `evidence/demo.json` and `evidence/compare.json` and writes `evidence/verify.json` on success. It never signs or submits a transaction. Missing or expired records cause a failing exit.
 
 **Build and test** with Rust 1.100.1, a native linker and the Wasm target. The SDK requires Rust 1.91 or newer. Use Stellar CLI 30.0.1 or `STELLAR_CLI_VERSION=30.0.1`. The build script supplies that default for Cargo. Integration tests load the compiled vaults.
 
@@ -33,25 +33,30 @@ The verifier uses [public Stellar testnet RPC](https://soroban-testnet.stellar.o
 rustup target add wasm32v1-none
 bun run build
 bun run typecheck
+bun run sync
 bun test
 cargo test --workspace
 ```
 
-**Run a new demo** after building. This uses [Friendbot](https://friendbot.stellar.org) and the public testnet. Allow several minutes. The delay follows ledger close time.
+**Refresh the README and static page** after verification. Both commands work offline with the four public JSON files.
 
 ```sh
-bun run demo --fresh
-bun run verify
+bun run readme
+bun run sync
+bun test
 ```
 
-A fresh run replaces the six disposable keys in ignored `var/keys.json` (0600) and updates the public receipts. Use a separate checkout to preserve a previous run. For a staged run, use `bun run deploy` followed by `bun run demo`. A consumed deployment cannot be replayed with another deposit.
+`bun run readme` regenerates the marked evidence section below. `bun run sync` writes the public copy to `web/evidence.json` and rebuilds `web/app.js`. Every successful `bun run verify` updates the snapshot timestamp. Running `bun test` before `bun run sync` then fails the web snapshot equality check. The bundled replay works offline. Explorer links require a connection.
 
-**Refresh the static page** after verifying. Run from the repository root. The browser bundle embeds the public snapshot so the page also opens offline. Explorer links require network access.
+**Create fresh submission evidence** after building with one command.
 
 ```sh
-bun -e 'const data = {}; for (const name of ["deploy","demo","verify","compare"]) data[name] = await Bun.file("evidence/"+name+".json").json(); await Bun.write("web/evidence.json", JSON.stringify(data,null,2)+"\n")'
-bun run build:web
+bun run refresh
 ```
+
+This runs `demo --fresh` → `compare` → `verify` → `readme` → `sync` in order. It sends new testnet transactions using [Friendbot](https://friendbot.stellar.org) accounts and waits for ledger deadlines. The tables update automatically with 35–39 transactions depending on which comparison Wasm files need uploading. Allow several minutes.
+
+A refresh replaces the disposable keys in ignored `var/keys.json` and `var/compare-keys.json` and updates public receipts. Use a separate checkout to preserve a previous run. For a staged demo, use `bun run deploy` followed by `bun run demo`. A consumed deployment cannot accept another demo run.
 
 ## Architecture
 
@@ -65,6 +70,8 @@ Vault C  ─┘                                          ▲
 ```
 
 Each vault keeps its own token address, balances and contract ID. The factory creates each instance with the same owner and tag. The manager writes the reference only on initial publication and delayed execution. The protocol resolves the new hash on the next call. Execution never iterates through the registry. The manager records the old and new hashes, ledger and timestamp. The vault constructor never runs again during the switch.
+
+<!-- fleet:evidence:start -->
 
 ## Testnet evidence
 
@@ -85,6 +92,7 @@ The verification snapshot passed at **2026-12-18T20:11:12.964Z**, ledger **63202
 | manager | `a7302181e7eaa3cb2bf9a641883d5c8f8c1f0df840d03eaffbb6fb446b859ad2` |
 | v1 | `e5ada4773aac17535750c3e996049d2bad4e22c438ae980386a1389376ee36eb` |
 | v2 | `f69fe1cc3fe811e6eb407671d8f738a90b1c39a073a57ba6bfc20cf644019e5e` |
+| compare vault | `da93fddc01b0df9039e7902d1d13dba1ade4a97c27bc127c908174425308b08f` |
 
 ### Confirmed transactions
 
@@ -109,7 +117,7 @@ Each row below returned `SUCCESS`. Only the execute row changed the existing sha
 | Sweep A | 6319888 | [`631f3ec2043b1276b1fb1398a8ebe153f5dbc086a02add89116437bea307134f`](https://stellar.expert/explorer/testnet/tx/631f3ec2043b1276b1fb1398a8ebe153f5dbc086a02add89116437bea307134f) |
 | Sweep B | 6319889 | [`430b4b75787027ee1f67e1d4eaea72e8371f842dce1e1279e126bfb484053be3`](https://stellar.expert/explorer/testnet/tx/430b4b75787027ee1f67e1d4eaea72e8371f842dce1e1279e126bfb484053be3) |
 
-The proposal at 19:43:15 UTC on 2026-12-18 pinned V2 until at least 19:44:45 UTC. C exited at 19:43:20. A neutral executor (`GAYQWLA4FR5MCJ45TM77VKU4CEQCDXEQJQCMEGCOQA3NBY5CCLJHS5F2`) switched the reference at 19:44:50, **95 seconds after proposal**. The minimum was 90 seconds.
+The proposal at 19:43:15 UTC on 2026-12-18 pinned V2 until at least 19:44:45 UTC. C exited at 19:43:20 UTC. A neutral executor (`GAYQWLA4FR5MCJ45TM77VKU4CEQCDXEQJQCMEGCOQA3NBY5CCLJHS5F2`) switched the reference at 19:44:50 UTC, **95 seconds after proposal**. The minimum was 90 seconds.
 
 | Recorded state | Ledger | Versions A/B/C | Vault balances A/B/C (XLM) |
 | --- | ---: | --- | --- |
@@ -118,7 +126,7 @@ The proposal at 19:43:15 UTC on 2026-12-18 pinned V2 until at least 19:44:45 UTC
 | upgraded | 6319887 | 2 / 2 / 2 | 100 / 100 / 0 |
 | final | 6319889 | 2 / 2 / 2 | 0 / 0 / 0 |
 
-The internal claims matched the native SAC balances. C's net increase was 99.9991488 XLM after an 8,512 stroop fee. The recipient gained 200 XLM. C was empty at execution and still switched to V2. The Rust suite separately exercises a funded sweep on all three vaults.
+The internal claims matched the native SAC balances. C's net increase was 99.9991488 XLM after a fee of 8,512 stroops. The recipient gained 200 XLM. C was empty at execution and still switched to V2. The Rust suite separately exercises a funded sweep on all three vaults.
 
 ### Recorded rejection simulations
 
@@ -131,21 +139,21 @@ The internal claims matched the native SAC balances. C's net increase was 99.999
 
 ### What the evidence establishes
 
-The verifier fetches all 35 receipts (16 demo + 19 comparison) and checks sources, order, call arguments, return values, events and fees. It checks the reference change in transaction metadata and reads the current manager executable, vault owner/tag entries, persistent reference, history, code versions and balances. The four simulations and intermediate snapshots are saved observations. Their consistency and diagnostics can be checked, but a current RPC call cannot reproduce historical simulation state. The static page replays this record without querying the network.
+The verifier fetches all 35 receipts (16 demo + 19 comparison) and checks sources, order, call arguments, return values, events and fees. The `txHashes` list in `verify.json` contains exactly 16 + 19 = 35 entries in table order. The verifier checks the reference change in transaction metadata and reads the current manager executable, vault owner/tag entries, persistent reference, history, code versions and balances. The four simulations and intermediate snapshots are saved observations. Their consistency and diagnostics can be checked, but a current RPC call cannot reproduce historical simulation state. The static page replays this record without querying the network.
 
 ## Why Fleet — measured side by side (5 vs 5)
 
-[Comparison receipts](evidence/compare.json) — measured on Stellar testnet on 2026-12-19. Both sides carry the same V2 Wasm hash (`f69fe1cc…9e5e`) on five vaults.
+[Comparison receipts](evidence/compare.json) · Stellar testnet · 2026-12-18 UTC. Both groups switched to the same V2 Wasm hash (`f69fe1cc…9e5e`).
 
-| | Fleet (shared reference) | Direct Wasm (per-vault `upgrade`) |
+| Measure | Fleet (shared reference) | Direct Wasm (per-vault `upgrade`) |
 | --- | --- | --- |
-| Upgrade transactions | **1** (`execute`, 124,129 stroops) | **5** (`upgrade` × 5, 4,446 stroops each = 22,230 total) |
-| Ledgers with mixed V1/V2 code | **0** — one ledger switches every vault | **4** — ledgers 6320169 → 6320173; versions after each tx: `[2,1,1,1,1]`, `[2,2,1,1,1]`, `[2,2,2,1,1]`, `[2,2,2,2,1]`, `[2,2,2,2,2]` |
-| Entry point | manager `execute(tag)` after the announced delay, callable by anyone | each vault's own admin-only `upgrade(admin, hash)` |
+| Upgrade transactions | **1** (`execute`, 124,129 stroops) | **5** (4,446 + 4,446 + 4,446 + 4,446 + 4,446 = 22,230 stroops) |
+| Ledgers with mixed V1/V2 code | **0** — one ledger switches every vault | **4** — ledgers 6320169 → 6320173. Versions after each transaction were `[2,1,1,1,1]`, `[2,2,1,1,1]`, `[2,2,2,1,1]`, `[2,2,2,2,1]`, `[2,2,2,2,2]`. |
+| Entry point | Anyone can call `execute(tag)` after the delay | Each vault requires admin authorization for `upgrade(admin, hash)` |
 
-**Read the cost honestly:** the single Fleet `execute` costs more than the five direct upgrades combined — 124,129 stroops (0.0124 XLM, about $0.0002) against 22,230 stroops (0.0022 XLM). Fleet does **not** claim fee savings. It buys atomicity: at any fleet size the code switches in one ledger, with no window where part of the fleet runs old code — the exact problem CAP-85 was written for. A direct rollout cannot be atomic once the fleet outgrows one transaction's budget.
+The single Fleet `execute` cost more than the direct upgrades combined. Fleet cost 124,129 stroops (0.0124129 XLM) and the direct upgrades cost 22,230 stroops (0.002223 XLM). These totals exclude setup and proposal fees. Fleet makes no fee savings claim. It buys atomicity by switching the shared reference in one transaction, leaving no mixed-version window.
 
-The comparison used its own disposable manager (`CAAJHXSOWCBND3TKZPPDHEEUCWKF5YPCDFXBGQ7TSE5M4QNYS5HUN323`, min timelock 30 s for this side study only), five fleet vaults and five direct-Wasm comparison vaults. The comparison vault (`contracts/compare-vault`) adds the per-vault `upgrade` entry that the side study needs; it is not part of the P0 vaults. Its 19 transactions are listed below and re-checked by `bun run verify`.
+The comparison used a separate manager (`CAAJHXSOWCBND3TKZPPDHEEUCWKF5YPCDFXBGQ7TSE5M4QNYS5HUN323`) with a 30-second minimum delay for this comparison only. Only the direct vaults in `contracts/compare-vault` expose an admin-only upgrade entry point. The experiment used separate testnet accounts. Its 19 transactions are listed below and re-checked by `bun run verify`.
 
 | Action | Ledger | Transaction hash |
 | --- | ---: | --- |
@@ -169,29 +177,48 @@ The comparison used its own disposable manager (`CAAJHXSOWCBND3TKZPPDHEEUCWKF5YP
 | Compare: direct vault 4 upgrade | 6320172 | [`c6977f1087d861d21cbf29432b1450888d229ba7d082c97777adc2e87ea8d62c`](https://stellar.expert/explorer/testnet/tx/c6977f1087d861d21cbf29432b1450888d229ba7d082c97777adc2e87ea8d62c) |
 | Compare: direct vault 5 upgrade | 6320173 | [`aa099a3f2ce1e7841f8afd26e3a0ce5edd94b98dc914f5f2f6d21f20f65ef885`](https://stellar.expert/explorer/testnet/tx/aa099a3f2ce1e7841f8afd26e3a0ce5edd94b98dc914f5f2f6d21f20f65ef885) |
 
+<!-- fleet:evidence:end -->
+
 ## CAP-85 risk → Fleet rule → where to check it
 
 | CAP-85 risk (CAP text) | Fleet rule | Evidence |
 | --- | --- | --- |
 | "The owner … can update the executable reference entry at any time and get arbitrary access to the contract." | `executable_refs().set` exists in exactly two code paths: `publish_initial` (once per tag) and `execute` (only when `now ≥ execute_after = proposed_at + min_timelock`). No admin bypass, no self-upgrade, no second setter. | `contracts/manager/src/lib.rs`; `scripts/fleet.test.ts` ("only two manager reference writes"); Rust tests `early`, `admin_auth`, `pinned`, `restart_clock`, `no_republish` |
-| "creates a window during the rollout where some instances may run the old Wasm and some run the new" | one reference write switches every instance in the same ledger; `execute` never iterates instances | the 5-vs-5 table above (0 mixed ledgers vs 4) and `evidence/compare.json` |
+| "creates a window during the rollout where some instances may run the old Wasm and some run the new" | one reference write switches every instance in the same ledger; `execute` never iterates instances | the 5-vs-5 table above and `evidence/compare.json` |
 | Users cannot stop an upgrade they disagree with | withdrawals stay open during the delay and need no admin approval; cancel + new proposal restarts the full delay; anyone can execute after the deadline | `exitC` in `evidence/demo.json`; Rust tests `exit`, `theft`, `restart_clock` |
 
 ## Adopt Fleet in your factory
 
-A factory operator's sequence (TypeScript, `@stellar/stellar-sdk 17.5.0`; see `scripts/deploy.ts` and `scripts/demo.ts` for the exact calls):
+Use the helpers in [scripts/lib.ts](scripts/lib.ts) with two funded testnet keypairs and already uploaded Wasm. The example assumes a TypeScript file at the repository root. Pass the three SHA-256 hashes as lowercase 64-character hex strings. `salt()` generates a random 64-character hex string. `bytes(h)` converts hex to an XDR byte value and `tag` is the constant `scvString('vault')`.
 
 ```ts
-// once: upload the manager Wasm and create it with (admin, minTimelockSecs)
-// publish the first implementation for a tag
-await invoke(admin, manager, 'publish_initial', [addr(admin), tag('vault'), bytes(v1Hash)])
-// create one instance per customer or order; the returned address is its contract ID
-await invoke(admin, manager, 'deploy', [tag('vault'), bytes(randomBytes(32)), addr(token)])
-// later: announce the next implementation and wait for the public delay
-await invoke(admin, manager, 'propose', [addr(admin), tag('vault'), bytes(v2Hash)])
-// anyone (no admin key) may execute once ledger time >= execute_after
-await invoke(anyone, manager, 'execute', [tag('vault')])
+import { Address, type Keypair, xdr } from '@stellar/stellar-sdk'
+import { addr, bytes, call, create, readCall, salt, send, tag, token } from './scripts/lib'
+
+export async function announce(
+  admin: Keypair, managerHash: string, v1Hash: string, v2Hash: string,
+) {
+  const source = admin.publicKey()
+  const ctorArgs = [addr(source), xdr.ScVal.scvU64(90n)]
+  const { result } = await send(admin, create(source, managerHash, salt(), ctorArgs))
+  if (result?.type !== 'scvAddress') throw Error('Expected manager address')
+  const manager = Address.fromScVal(result).toString()
+
+  await send(admin, call(manager, 'publish_initial', [addr(source), tag, bytes(v1Hash)]))
+  const vault = await send(admin, call(manager, 'deploy', [tag, bytes(salt()), addr(token)]))
+  if (vault.result?.type !== 'scvAddress') throw Error('Expected vault address')
+  await send(admin, call(manager, 'propose', [addr(source), tag, bytes(v2Hash)]))
+  const pending = await readCall(source, manager, 'proposal', [tag])
+  return { manager, vault: Address.fromScVal(vault.result).toString(), pending }
+}
+
+// Call once the ledger close time reaches pending.execute_after.
+export function execute(anyone: Keypair, manager: string) {
+  return send(anyone, call(manager, 'execute', [tag]))
+}
 ```
+
+`create` and `call` build operations. `send` signs one operation with the supplied keypair and returns a transaction receipt and the contract result. Repeat the deploy step with a fresh salt for each vault. The executor needs only its own keypair. See [scripts/demo.ts](scripts/demo.ts) for the ledger wait and user exit.
 
 **Wallet modules.** One manager can own several tags (for example `guard`, `recovery`, `limits`). Each wallet points its module at `ExternalRef(manager, tag)`, so a module fix is one delayed write for every wallet that opted in — the pattern raised at the Stellar developers meeting on 2026-07-09 ("A smart wallet could use a manager contract to update all of its modules atomically").
 
@@ -211,7 +238,7 @@ Testnet resets, storage expiry, unrelated transfers and RPC retention can invali
 
 | Criterion | Points | Where to look |
 | --- | ---: | --- |
-| Working product | 30 | Run `bun run verify` and inspect ledger 6319887 (demo) and 6320168 (comparison), and all vaults. |
+| Working product | 30 | Run `bun run verify` and inspect both execute receipts and the vault entries in the evidence tables. |
 | Innovation | 25 | Follow the pinned proposal, rejected early execution and C's exit before the shared switch. |
 | Market fit | 25 | The 5-vs-5 comparison and the factory adoption sequence above; wallet module use case from the 2026-07-09 developers meeting. |
 | Code quality | 20 | Review [integration tests](contracts/manager/tests/fleet.rs), [tamper tests](scripts/fleet.test.ts), the [verifier](scripts/verify.ts) and [threat model](SECURITY.md). |
