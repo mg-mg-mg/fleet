@@ -1,0 +1,23 @@
+{
+  "name": "fleet",
+  "private": true,
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "build:web": "bun build web/main.ts --outfile web/app.js --target browser",
+    "test:rust": "bun run build && cargo test --workspace",
+    "test": "bun test && bun run test:rust",
+    "typecheck": "GOMAXPROCS=1 tsc --noEmit --singleThreaded",
+    "deploy": "bun scripts/deploy.ts",
+    "demo": "bun scripts/demo.ts",
+    "compare": "bun scripts/compare.ts",
+    "verify": "bun scripts/verify.ts"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "7"
+  }
+}

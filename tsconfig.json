@@ -1,0 +1,1 @@
+{"compilerOptions":{"target":"ESNext","module":"Preserve","moduleResolution":"bundler","types":["bun"],"strict":true,"noUncheckedIndexedAccess":true,"exactOptionalPropertyTypes":true,"noUnusedLocals":true,"noUnusedParameters":true,"noImplicitReturns":true,"skipLibCheck":true,"noEmit":true},"include":["scripts","web"]}

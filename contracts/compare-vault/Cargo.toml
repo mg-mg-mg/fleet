@@ -1,0 +1,15 @@
+[package]
+name = "fleet-compare-vault"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "fleet_compare_vault"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk.workspace = true
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

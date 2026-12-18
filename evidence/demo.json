@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "manager": "CBIDXZWZ6CEEOZZ5DLR33ALWAARHMGE7YC7J4TIC7TAUHROIZX7WOG5O",
+  "amount": "1000000000",
+  "deposits": [
+    {
+      "hash": "4921c19d8dcdbd0d75db9085194035721e9cb2100489336337247139b655fd38",
+      "ledger": 6319865,
+      "order": 16,
+      "time": "1797622980",
+      "source": "GAUNXZEYPSQIJG6FP6LKLIOGTSMWVIIMY45APMQDDBZQZGX74LI3BZVW",
+      "status": "SUCCESS",
+      "fee": "706712"
+    },
+    {
+      "hash": "f9cc1a0b8c3a9eecca66ccc71e2c5643d8ab9715c380ee473424f9b8c2c0af0f",
+      "ledger": 6319866,
+      "order": 23,
+      "time": "1797622985",
+      "source": "GAW65MN3CJAARKAEDCJ2AMPVFYG4ORKHSY67O72QRA7ABCAEUYMOCTHV",
+      "status": "SUCCESS",
+      "fee": "706712"
+    },
+    {
+      "hash": "b65e3cfe7424d5c03e94d013aeb09d44507f87c8e634143287d840b4e390f8cc",
+      "ledger": 6319867,
+      "order": 20,
+      "time": "1797622990",
+      "source": "GAYNBRBXED4IJTLRY334AUYFPKNPDTBPJZAYOMDIVZSTB2J25MFCL35O",
+      "status": "SUCCESS",
+      "fee": "706712"
+    }
+  ],
+  "propose": {
+    "hash": "e32b9782eed80113c1a72baa150af73e1781c664ce7513668a3fbbd1768b6cbd",
+    "ledger": 6319868,
+    "order": 11,
+    "time": "1797622995",
+    "source": "GCRAN55EZXE3UHGHMODQMUEXQMB3I2MDOPNEFJHY7TF4NYN47UNPC7GR",
+    "status": "SUCCESS",
+    "fee": "153906"
+  },
+  "exitC": {
+    "hash": "10b444fabcfcc38bfbab8008ac531692a119ae4839436fe2abe9baa8b398ab9e",
+    "ledger": 6319869,
+    "order": 9,
+    "time": "1797623000",
+    "source": "GAYNBRBXED4IJTLRY334AUYFPKNPDTBPJZAYOMDIVZSTB2J25MFCL35O",
+    "status": "SUCCESS",
+    "fee": "8512"
+  },
+  "execute": {
+    "hash": "45dee4dd73737b414e302ef9e0fe7949a198a2ca13bb3db23a87db598b6fa2ca",
+    "ledger": 6319887,
+    "order": 17,
+    "time": "1797623090",
+    "source": "GAYQWLA4FR5MCJ45TM77VKU4CEQCDXEQJQCMEGCOQA3NBY5CCLJHS5F2",
+    "status": "SUCCESS",
+    "fee": "124086"
+  },
+  "sweeps": [
+    {
+      "hash": "631f3ec2043b1276b1fb1398a8ebe153f5dbc086a02add89116437bea307134f",
+      "ledger": 6319888,
+      "order": 14,
+      "time": "1797623095",
+      "source": "GAUNXZEYPSQIJG6FP6LKLIOGTSMWVIIMY45APMQDDBZQZGX74LI3BZVW",
+      "status": "SUCCESS",
+      "fee": "8719"
+    },
+    {
+      "hash": "430b4b75787027ee1f67e1d4eaea72e8371f842dce1e1279e126bfb484053be3",
+      "ledger": 6319889,
+      "order": 11,
+      "time": "1797623100",
+      "source": "GAW65MN3CJAARKAEDCJ2AMPVFYG4ORKHSY67O72QRA7ABCAEUYMOCTHV",
+      "status": "SUCCESS",
+      "fee": "8719"
+    }
+  ],
+  "pending": {
+    "new_hash": "f69fe1cc3fe811e6eb407671d8f738a90b1c39a073a57ba6bfc20cf644019e5e",
+    "proposed_at": "1797622995",
+    "execute_after": "1797623085"
+  },
+  "rejected": {
+    "missingSweep": {
+      "ledger": 6319867,
+      "error": "HostError: Error(WasmVm, MissingValue)",
+      "source": "GAUNXZEYPSQIJG6FP6LKLIOGTSMWVIIMY45APMQDDBZQZGX74LI3BZVW",
+      "contract": "CBQ6VXEEER2SPQGJK7IKOXVMTVHG37FNPDUHXXOG4QJJAIBES2PD532O",
+      "fn": "sweep",
+      "argsXdr": [
+        "AAAAEgAAAAAAAAAAKNvkmHyghJvFf5alocacmWqhDMc6B7IDGHMMmv/i0bA=",
+        "AAAAEgAAAAAAAAAAWu40QV1PemQMyu8R7F4bfYUoGHsvLgiqM3xwRQN9Ick="
+      ],
+      "diagnosticsXdr": [
+        "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgYerchCR1J8DJV9CnXqydTm38rXjoe93G5BKQICSWnj4AAAAPAAAABXN3ZWVwAAAAAAAAEAAAAAEAAAACAAAAEgAAAAAAAAAAKNvkmHyghJvFf5alocacmWqhDMc6B7IDGHMMmv/i0bAAAAASAAAAAAAAAABa7jRBXU96ZAzK7xHsXht9hSgYey8uCKozfHBFA30hyQ==",
+        "AAAAAAAAAAAAAAABYerchCR1J8DJV9CnXqydTm38rXjoe93G5BKQICSWnj4AAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAEAAAADAAAAEAAAAAEAAAACAAAADgAAAC90cnlpbmcgdG8gaW52b2tlIG5vbi1leGlzdGVudCBjb250cmFjdCBmdW5jdGlvbgAAAAAPAAAABXN3ZWVwAAAA"
+      ]
+    },
+    "nonAdmin": {
+      "ledger": 6319867,
+      "error": "HostError: Error(Contract, #1)",
+      "source": "GAUNXZEYPSQIJG6FP6LKLIOGTSMWVIIMY45APMQDDBZQZGX74LI3BZVW",
+      "contract": "CBIDXZWZ6CEEOZZ5DLR33ALWAARHMGE7YC7J4TIC7TAUHROIZX7WOG5O",
+      "fn": "propose",
+      "argsXdr": [
+        "AAAAEgAAAAAAAAAAKNvkmHyghJvFf5alocacmWqhDMc6B7IDGHMMmv/i0bA=",
+        "AAAADgAAAAV2YXVsdAAAAA==",
+        "AAAADQAAACD2n+HMP+gR5utAdnHY9zipCxw5oHOle6a/wgz2RAGeXg=="
+      ],
+      "diagnosticsXdr": [
+        "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgUDvm2fCIR2c9GuO9gXYAInYYn8C+nk0C/MFDxcjN/2cAAAAPAAAAB3Byb3Bvc2UAAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAAKNvkmHyghJvFf5alocacmWqhDMc6B7IDGHMMmv/i0bAAAAAOAAAABXZhdWx0AAAAAAAADQAAACD2n+HMP+gR5utAdnHY9zipCxw5oHOle6a/wgz2RAGeXg==",
+        "AAAAAAAAAAAAAAABUDvm2fCIR2c9GuO9gXYAInYYn8C+nk0C/MFDxcjN/2cAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAABAAAAEAAAAAEAAAACAAAADgAAABtmYWlsaW5nIHdpdGggY29udHJhY3QgZXJyb3IAAAAAAwAAAAE=",
+        "AAAAAAAAAAAAAAABUDvm2fCIR2c9GuO9gXYAInYYn8C+nk0C/MFDxcjN/2cAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAABAAAADgAAAEtlc2NhbGF0aW5nIGVycm9yIHRvIFZNIHRyYXAgZnJvbSBmYWlsZWQgaG9zdCBmdW5jdGlvbiBjYWxsOiBmYWlsX3dpdGhfZXJyb3IA",
+        "AAAAAAAAAAAAAAABUDvm2fCIR2c9GuO9gXYAInYYn8C+nk0C/MFDxcjN/2cAAAACAAAAAAAAAAEAAAAPAAAAA2xvZwAAAAAQAAAAAQAAAAMAAAAOAAAAHlZNIGNhbGwgdHJhcHBlZCB3aXRoIEhvc3RFcnJvcgAAAAAADwAAAAdwcm9wb3NlAAAAAAIAAAAAAAAAAQ=="
+      ]
+    },
+    "early": {
+      "ledger": 6319868,
+      "error": "HostError: Error(Contract, #6)",
+      "source": "GCRAN55EZXE3UHGHMODQMUEXQMB3I2MDOPNEFJHY7TF4NYN47UNPC7GR",
+      "contract": "CBIDXZWZ6CEEOZZ5DLR33ALWAARHMGE7YC7J4TIC7TAUHROIZX7WOG5O",
+      "fn": "execute",
+      "argsXdr": [
+        "AAAADgAAAAV2YXVsdAAAAA=="
+      ],
+      "diagnosticsXdr": [
+        "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgUDvm2fCIR2c9GuO9gXYAInYYn8C+nk0C/MFDxcjN/2cAAAAPAAAAB2V4ZWN1dGUAAAAADgAAAAV2YXVsdAAAAA==",
+        "AAAAAAAAAAAAAAABUDvm2fCIR2c9GuO9gXYAInYYn8C+nk0C/MFDxcjN/2cAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAAGAAAAEAAAAAEAAAACAAAADgAAABtmYWlsaW5nIHdpdGggY29udHJhY3QgZXJyb3IAAAAAAwAAAAY=",
+        "AAAAAAAAAAAAAAABUDvm2fCIR2c9GuO9gXYAInYYn8C+nk0C/MFDxcjN/2cAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAAGAAAADgAAAEtlc2NhbGF0aW5nIGVycm9yIHRvIFZNIHRyYXAgZnJvbSBmYWlsZWQgaG9zdCBmdW5jdGlvbiBjYWxsOiBmYWlsX3dpdGhfZXJyb3IA",
+        "AAAAAAAAAAAAAAABUDvm2fCIR2c9GuO9gXYAInYYn8C+nk0C/MFDxcjN/2cAAAACAAAAAAAAAAEAAAAPAAAAA2xvZwAAAAAQAAAAAQAAAAMAAAAOAAAAHlZNIGNhbGwgdHJhcHBlZCB3aXRoIEhvc3RFcnJvcgAAAAAADwAAAAdleGVjdXRlAAAAAAIAAAAAAAAABg=="
+      ]
+    },
+    "swap": {
+      "ledger": 6319868,
+      "error": "HostError: Error(Contract, #4)",
+      "source": "GCRAN55EZXE3UHGHMODQMUEXQMB3I2MDOPNEFJHY7TF4NYN47UNPC7GR",
+      "contract": "CBIDXZWZ6CEEOZZ5DLR33ALWAARHMGE7YC7J4TIC7TAUHROIZX7WOG5O",
+      "fn": "propose",
+      "argsXdr": [
+        "AAAAEgAAAAAAAAAAogb3pM3JuhzHY4cGUJeDA7Rpg3PaQqT4/MvG4bz9GvE=",
+        "AAAADgAAAAV2YXVsdAAAAA==",
+        "AAAADQAAACDlraR3OqwXU1dQw+mWBJ0rrU4ixDiumAOGoTiTdu426w=="
+      ],
+      "diagnosticsXdr": [
+        "AAAAAAAAAAAAAAAAAAAAAgAAAAAAAAADAAAADwAAAAdmbl9jYWxsAAAAAA0AAAAgUDvm2fCIR2c9GuO9gXYAInYYn8C+nk0C/MFDxcjN/2cAAAAPAAAAB3Byb3Bvc2UAAAAAEAAAAAEAAAADAAAAEgAAAAAAAAAAogb3pM3JuhzHY4cGUJeDA7Rpg3PaQqT4/MvG4bz9GvEAAAAOAAAABXZhdWx0AAAAAAAADQAAACDlraR3OqwXU1dQw+mWBJ0rrU4ixDiumAOGoTiTdu426w==",
+        "AAAAAAAAAAAAAAABUDvm2fCIR2c9GuO9gXYAInYYn8C+nk0C/MFDxcjN/2cAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAAEAAAAEAAAAAEAAAACAAAADgAAABtmYWlsaW5nIHdpdGggY29udHJhY3QgZXJyb3IAAAAAAwAAAAQ=",
+        "AAAAAAAAAAAAAAABUDvm2fCIR2c9GuO9gXYAInYYn8C+nk0C/MFDxcjN/2cAAAACAAAAAAAAAAIAAAAPAAAABWVycm9yAAAAAAAAAgAAAAAAAAAEAAAADgAAAEtlc2NhbGF0aW5nIGVycm9yIHRvIFZNIHRyYXAgZnJvbSBmYWlsZWQgaG9zdCBmdW5jdGlvbiBjYWxsOiBmYWlsX3dpdGhfZXJyb3IA",
+        "AAAAAAAAAAAAAAABUDvm2fCIR2c9GuO9gXYAInYYn8C+nk0C/MFDxcjN/2cAAAACAAAAAAAAAAEAAAAPAAAAA2xvZwAAAAAQAAAAAQAAAAMAAAAOAAAAHlZNIGNhbGwgdHJhcHBlZCB3aXRoIEhvc3RFcnJvcgAAAAAADwAAAAdwcm9wb3NlAAAAAAIAAAAAAAAABA=="
+      ]
+    }
+  },
+  "before": {
+    "firstLedger": 6319867,
+    "lastLedger": 6319867,
+    "versions": [
+      1,
+      1,
+      1
+    ],
+    "balances": [
+      "1000000000",
+      "1000000000",
+      "1000000000"
+    ],
+    "vaultSac": [
+      "1000000000",
+      "1000000000",
+      "1000000000"
+    ],
+    "userSac": [
+      "98999293288",
+      "98999293288",
+      "98999293288"
+    ],
+    "recipientSac": "100000000000"
+  },
+  "exited": {
+    "firstLedger": 6319869,
+    "lastLedger": 6319869,
+    "versions": [
+      1,
+      1,
+      1
+    ],
+    "balances": [
+      "1000000000",
+      "1000000000",
+      "0"
+    ],
+    "vaultSac": [
+      "1000000000",
+      "1000000000",
+      "0"
+    ],
+    "userSac": [
+      "98999293288",
+      "98999293288",
+      "99999284776"
+    ],
+    "recipientSac": "100000000000"
+  },
+  "upgraded": {
+    "firstLedger": 6319887,
+    "lastLedger": 6319887,
+    "versions": [
+      2,
+      2,
+      2
+    ],
+    "balances": [
+      "1000000000",
+      "1000000000",
+      "0"
+    ],
+    "vaultSac": [
+      "1000000000",
+      "1000000000",
+      "0"
+    ],
+    "userSac": [
+      "98999293288",
+      "98999293288",
+      "99999284776"
+    ],
+    "recipientSac": "100000000000"
+  },
+  "final": {
+    "firstLedger": 6319889,
+    "lastLedger": 6319889,
+    "versions": [
+      2,
+      2,
+      2
+    ],
+    "balances": [
+      "0",
+      "0",
+      "0"
+    ],
+    "vaultSac": [
+      "0",
+      "0",
+      "0"
+    ],
+    "userSac": [
+      "98999284569",
+      "98999284569",
+      "99999284776"
+    ],
+    "recipientSac": "102000000000"
+  }
+}

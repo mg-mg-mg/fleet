@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "network": "testnet",
+  "tag": "vault",
+  "manager": "CBIDXZWZ6CEEOZZ5DLR33ALWAARHMGE7YC7J4TIC7TAUHROIZX7WOG5O",
+  "managerSalt": "276113a9b0570fedcf455d19ce5f538eccb806971f764b5e0c1d33f4959609ad",
+  "token": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "admin": "GCRAN55EZXE3UHGHMODQMUEXQMB3I2MDOPNEFJHY7TF4NYN47UNPC7GR",
+  "executor": "GAYQWLA4FR5MCJ45TM77VKU4CEQCDXEQJQCMEGCOQA3NBY5CCLJHS5F2",
+  "recipient": "GBNO4NCBLVHXUZAMZLXRD3C6DN6YKKAYPMXS4CFKGN6HARIDPUQ4TPO3",
+  "minTimelock": "90",
+  "wasm": {
+    "manager": "a7302181e7eaa3cb2bf9a641883d5c8f8c1f0df840d03eaffbb6fb446b859ad2",
+    "v1": "e5ada4773aac17535750c3e996049d2bad4e22c438ae980386a1389376ee36eb",
+    "v2": "f69fe1cc3fe811e6eb407671d8f738a90b1c39a073a57ba6bfc20cf644019e5e"
+  },
+  "uploads": {
+    "manager": {
+      "hash": "2d6a1ba987b896284726d389975cd412c77518479818b80b27c23a41c03e32db",
+      "ledger": 6319857,
+      "order": 19,
+      "time": "1797622940",
+      "source": "GCRAN55EZXE3UHGHMODQMUEXQMB3I2MDOPNEFJHY7TF4NYN47UNPC7GR",
+      "status": "SUCCESS",
+      "fee": "134567773"
+    },
+    "v1": {
+      "hash": "833826790a70399a3d1e4f2e56e044f0a5e6bca545a2d2c1ee825c18e9fe30ab",
+      "ledger": 6319858,
+      "order": 14,
+      "time": "1797622945",
+      "source": "GCRAN55EZXE3UHGHMODQMUEXQMB3I2MDOPNEFJHY7TF4NYN47UNPC7GR",
+      "status": "SUCCESS",
+      "fee": "65407"
+    },
+    "v2": {
+      "hash": "4b9ae9006cddc3f757be6aba6bdd78c91771982fe1fdaac108baf7927801670e",
+      "ledger": 6319859,
+      "order": 10,
+      "time": "1797622950",
+      "source": "GCRAN55EZXE3UHGHMODQMUEXQMB3I2MDOPNEFJHY7TF4NYN47UNPC7GR",
+      "status": "SUCCESS",
+      "fee": "71552"
+    }
+  },
+  "create": {
+    "hash": "89c1e303c2a264910459060805bb756209837e7885cca05322a001198223e1be",
+    "ledger": 6319860,
+    "order": 17,
+    "time": "1797622955",
+    "source": "GCRAN55EZXE3UHGHMODQMUEXQMB3I2MDOPNEFJHY7TF4NYN47UNPC7GR",
+    "status": "SUCCESS",
+    "fee": "145689"
+  },
+  "publish": {
+    "hash": "fa38f9471cec9034ba495284f40fd724cfe1e0a171d39fe2feee5914476869b1",
+    "ledger": 6319861,
+    "order": 10,
+    "time": "1797622960",
+    "source": "GCRAN55EZXE3UHGHMODQMUEXQMB3I2MDOPNEFJHY7TF4NYN47UNPC7GR",
+    "status": "SUCCESS",
+    "fee": "390181"
+  },
+  "vaults": [
+    {
+      "id": "CBQ6VXEEER2SPQGJK7IKOXVMTVHG37FNPDUHXXOG4QJJAIBES2PD532O",
+      "salt": "d48f7f2de47c6fef781302e3d7188c58bf0be655d6d63e5b81c85387daad4581",
+      "user": "GAUNXZEYPSQIJG6FP6LKLIOGTSMWVIIMY45APMQDDBZQZGX74LI3BZVW",
+      "deploy": {
+        "hash": "6dc87d749561e957967b58b5b897d2ae3f3779ca8e778a5841a6deb90a1082ef",
+        "ledger": 6319862,
+        "order": 9,
+        "time": "1797622965",
+        "source": "GCRAN55EZXE3UHGHMODQMUEXQMB3I2MDOPNEFJHY7TF4NYN47UNPC7GR",
+        "status": "SUCCESS",
+        "fee": "284842"
+      }
+    },
+    {
+      "id": "CDWQDIZYMRRAYGJWF5H5SE7QJJBXY633TIJK27L5YSGZBF4BJGIEMRP5",
+      "salt": "c7c523403c1344b8f2ed9a860ffb1e8f25c2ff76eca3ec226594af6e959a0dfb",
+      "user": "GAW65MN3CJAARKAEDCJ2AMPVFYG4ORKHSY67O72QRA7ABCAEUYMOCTHV",
+      "deploy": {
+        "hash": "40566efe820a6d40ed77cf4a4bdaaa3f1a69e888c0298350c795fdda905469d0",
+        "ledger": 6319863,
+        "order": 21,
+        "time": "1797622970",
+        "source": "GCRAN55EZXE3UHGHMODQMUEXQMB3I2MDOPNEFJHY7TF4NYN47UNPC7GR",
+        "status": "SUCCESS",
+        "fee": "220897"
+      }
+    },
+    {
+      "id": "CDITO3YC6DYCYT25ODB3SQNX5C2CAHIOWBXI7LZXO2IE7ELMNJVRH6AP",
+      "salt": "b1f4b5d377eeb156ffb4a7bfe33611eef6fea1ddad6a15f0e03b18b42f5fe338",
+      "user": "GAYNBRBXED4IJTLRY334AUYFPKNPDTBPJZAYOMDIVZSTB2J25MFCL35O",
+      "deploy": {
+        "hash": "72f8b2cf54f457164d7d153108ef02af928ac6e55fec581f3dea9eb1bd88d47c",
+        "ledger": 6319864,
+        "order": 22,
+        "time": "1797622975",
+        "source": "GCRAN55EZXE3UHGHMODQMUEXQMB3I2MDOPNEFJHY7TF4NYN47UNPC7GR",
+        "status": "SUCCESS",
+        "fee": "220966"
+      }
+    }
+  ]
+}

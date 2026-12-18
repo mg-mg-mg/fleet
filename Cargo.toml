@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["contracts/manager", "contracts/vault-v1", "contracts/vault-v2", "contracts/compare-vault"]
+
+[workspace.dependencies]
+soroban-sdk = "=30.1.0"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+panic = "abort"
+lto = true
+codegen-units = 1
+
+# Keep host tests below the build server's 2 GiB per-process limit.
+[profile.dev.package.stellar-xdr]
+debug = 0

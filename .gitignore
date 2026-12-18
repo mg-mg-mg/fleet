@@ -1,0 +1,6 @@
+var/
+target/
+node_modules/
+.env
+*.key
+test_snapshots/

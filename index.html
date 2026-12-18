@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Fleet — One Upgrade. Every Vault. Your Right to Exit.</title>
+<link rel="stylesheet" href="web/style.css">
+<script defer src="web/app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <strong class="brand"><svg viewBox="0 0 34 32" width="34" height="32" aria-hidden="true"><path d="M1 10 17 1 33 10 17 19Z M1 16 6 13 17 20 28 13 33 16 17 25Z M1 22 6 19 17 26 28 19 33 22 17 31Z" fill="currentColor"/></svg>Fleet</strong>
+  <span class="network">Stellar testnet</span>
+  <nav><a href="#balances">Balances</a><a href="#receipts">Transactions</a><a href="#verify">Verify ↓</a></nav>
+</div></header>
+<main>
+<h1>Fleet — One Upgrade. Every Vault. <em>Your Right to Exit.</em></h1>
+<p class="intro">Three Soroban vaults changed code together. One user withdrew 100 XLM before the switch.</p>
+<section class="panel" aria-label="Recorded fleet upgrade">
+  <div class="topline"><strong id="state">Testnet snapshot</strong><span id="ledger"></span></div>
+  <div class="diagram">
+    <div id="vaults"></div>
+    <svg class="join" viewBox="0 0 100 180" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 26H26Q40 26 40 40V76Q40 90 54 90H96 M0 90H96 M0 154H26Q40 154 40 140V104Q40 90 54 90 M87 84L96 90 87 96"/>
+    </svg>
+    <div class="node ref">
+      <svg class="icon" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 11 19 5A6 6 0 0 1 27 13L21 19M19 21 13 27A6 6 0 0 1 5 19L11 13M10 22 22 10"/></svg>
+      <small>Shared reference</small><strong>Tag <code>vault</code></strong><span id="hash"></span>
+    </div>
+    <svg class="join" viewBox="0 0 100 180" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90H96M87 84L96 90 87 96"/></svg>
+    <div class="node">
+      <svg class="icon" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="14" width="20" height="15" rx="3"/><path d="M10 14V9A6 6 0 0 1 22 9V14M16 20V24"/></svg>
+      <small>Reference owner</small><strong>FleetManager</strong><span id="manager"></span>
+    </div>
+  </div>
+  <div class="caption"><span id="detail" aria-live="polite"></span><span id="tx"></span></div>
+</section>
+<section id="verify">
+  <div><b id="badge"></b><p id="checked"></p></div>
+  <div>Run it yourself: <code>bun install &amp;&amp; bun run verify</code></div>
+</section>
+<section class="timeline" aria-label="Replay controls">
+  <div class="controls"><h2>V1 → V2 <small>Recorded replay · 30s</small></h2><button id="play" type="button">▶ Replay 30s</button></div>
+  <div id="steps"></div>
+  <p class="note">Replay time is compressed. The 90-second timelock elapsed on-chain. <span id="delay"></span></p>
+</section>
+<div class="reports">
+<section id="balances"><h2>Vault balances</h2>
+<p>Test XLM in each vault matched its internal claims.</p>
+<table><thead><tr><th>Snapshot</th><th>Vault A</th><th>Vault B</th><th>Vault C</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<section><h2>Rejected calls</h2>
+<p>Four recorded simulations. No transactions were submitted.</p>
+<ul id="errors"></ul>
+</section>
+</div>
+<section id="receipts"><h2>Confirmed transactions</h2>
+<p>16 successful transactions, including one upgrade. Open any hash in Stellar Expert.</p>
+<ol id="links"></ol>
+</section>
+<footer>Testnet only · Unaudited <a href="web/evidence.json">Public evidence JSON ↗</a></footer>
+<noscript>Enable JavaScript to view the replay, or open the public evidence JSON.</noscript>
+</main>
+</body>
+</html>

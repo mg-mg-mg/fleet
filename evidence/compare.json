@@ -1,0 +1,314 @@
+{
+  "manager": "CAAJHXSOWCBND3TKZPPDHEEUCWKF5YPCDFXBGQ7TSE5M4QNYS5HUN323",
+  "fleetVaults": [
+    "CC6IZDLIDF5VQHUJ2JNECDRESWHMXGUM5OCDVMJCBIIOQ2P2JLQTNZ2N",
+    "CBJTRCIXVAEGVMC2IHIJ7LSYJYEVN3Y5IEOQKOAK7EBP65TDDSUDBAIE",
+    "CA76I2TH3ZQW322JHZOET36YV5L5KB45S527MX44FXNJXPJG2M6OJ5SB",
+    "CAUXID7SAIVMLBMTWWWGTIJJ3HO5QREZZJYXBIOO76MVET65LMOXPL2I",
+    "CAG4KUXIC7ZXLNA2QF77ODMT2N3SG5ZVEIVNY2DEZHRYU427N7VGEB7Z"
+  ],
+  "directVaults": [
+    "CAQG76M6EJ2ZNDHQTHXHHFGU3ZBVUDXG6R4MMLP4JVO2E25UEDPDNFVQ",
+    "CDR6LYD3RIWSAOL2U6Q72KCHOOKVK55WKPSES2MU2GMZSSYYZ5GRY2MU",
+    "CCRA2FMJRGD7P2NRKVFRQABR6ZADV5LPQQFGNIXR6VRXP2LXP4XRISTM",
+    "CCOOR3EA5XWDQ4SX4CXFLWPA2E3VNBBFLL5STTQM6LLYL535ZJJHEEWW",
+    "CBD4WRFA756RGMTYDP3SCOJFHFQGSOM4XIEPXBKRWB37IZX7Z7UTO4JF"
+  ],
+  "schema": 1,
+  "network": "testnet",
+  "tag": "vault",
+  "token": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "admin": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+  "executor": "GA7K5AHA2KSDGLPEB5ZVV247T7WD36SUC2K6WM2UVR6TE2WK4S2XIDDH",
+  "minTimelock": "30",
+  "wasm": {
+    "manager": "a7302181e7eaa3cb2bf9a641883d5c8f8c1f0df840d03eaffbb6fb446b859ad2",
+    "v1": "e5ada4773aac17535750c3e996049d2bad4e22c438ae980386a1389376ee36eb",
+    "v2": "f69fe1cc3fe811e6eb407671d8f738a90b1c39a073a57ba6bfc20cf644019e5e",
+    "compareVault": "da93fddc01b0df9039e7902d1d13dba1ade4a97c27bc127c908174425308b08f"
+  },
+  "uploads": [],
+  "managerSalt": "385116f25d2e3d81f894891ea1de991c6282aa48de1f5e55bbea462acc9efaf6",
+  "fleetSalts": [
+    "fca819679a8bc372a8c3336782d9dd73f3aeeadeb141ba4abd0175e7c3de1984",
+    "bc3c8f425dfbe074bb6ce07b42f78f23bc01d9529379df188df76b960cfb7682",
+    "577071971355474b8d333ff633fa89ec373edbd4fa7aa1e8e81eea7684677d16",
+    "f0954e8c075d17210b17c6e03118f4b4645aecc449bac0a7ebf08e4cc9d04ca9",
+    "c8360ad853ad04b324f8db0c3c559ca9947950bae34179090175e5433df52743"
+  ],
+  "directSalts": [
+    "ca5e112f39759577dc6958937a0f6d4e54d54bd4da4d718bf6a59c1fa26a486b",
+    "82ab41ca50b09bfa09c72b380969361a8d994c9689d81112ba6e4a04ab5b42c2",
+    "0eb84afaf27fa70826413d6ae94e175feb4dd130adb0c36b1ff2fd880b2a4d7a",
+    "932533502af93fbeed2a6169b3d69ed458664e4821d542c9fd5f6214664b73bf",
+    "07f2eebc544dae0dbe6d8072406d161809a1cd6807fa7f811a25361033238e7f"
+  ],
+  "createManager": {
+    "hash": "79c83d76b630f8541753e6b3f5413232cf336d1e65ffde2df3b4f5f0a9d07117",
+    "ledger": 6320149,
+    "order": 25,
+    "time": "1797624400",
+    "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+    "status": "SUCCESS",
+    "fee": "145733"
+  },
+  "publish": {
+    "hash": "bc65f0a34220bc68f5833642cd2e752632e3903dcfb03cc8407a6ad895ca6902",
+    "ledger": 6320150,
+    "order": 16,
+    "time": "1797624405",
+    "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+    "status": "SUCCESS",
+    "fee": "390299"
+  },
+  "deployFleet": [
+    {
+      "hash": "1fd6d1821bb90e54bfd5a046527c6673937b7401d27b17d5637d2be0411ac518",
+      "ledger": 6320151,
+      "order": 22,
+      "time": "1797624410",
+      "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+      "status": "SUCCESS",
+      "fee": "284927"
+    },
+    {
+      "hash": "dd32560148b1e6c45262ac46e055346d0684eecdaea7a7fb0e81ef56b445a077",
+      "ledger": 6320152,
+      "order": 54,
+      "time": "1797624415",
+      "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+      "status": "SUCCESS",
+      "fee": "220962"
+    },
+    {
+      "hash": "00a51420deff7f475c059a23733db7e4ba55782eb14915793f63408b4c0891d1",
+      "ledger": 6320153,
+      "order": 30,
+      "time": "1797624420",
+      "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+      "status": "SUCCESS",
+      "fee": "221032"
+    },
+    {
+      "hash": "8278ea07f95b072ad211929320ccec3a6b75582e50bae664eb11f2134b1893e1",
+      "ledger": 6320154,
+      "order": 29,
+      "time": "1797624425",
+      "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+      "status": "SUCCESS",
+      "fee": "221100"
+    },
+    {
+      "hash": "f350c60ba2277b09b3df899aa4706aa31e3df9cb910376415fafbc5606549578",
+      "ledger": 6320155,
+      "order": 20,
+      "time": "1797624430",
+      "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+      "status": "SUCCESS",
+      "fee": "221168"
+    }
+  ],
+  "createDirect": [
+    {
+      "hash": "53a41d7a1c9319628e38060945dace6add6c12c50fc8a9e9b6c729a695a2a16d",
+      "ledger": 6320156,
+      "order": 18,
+      "time": "1797624435",
+      "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+      "status": "SUCCESS",
+      "fee": "160886"
+    },
+    {
+      "hash": "c3701abbe71dc5a732ff1906790f6a07889eea6e311ae8f26e60fbfc0f9e7f66",
+      "ledger": 6320157,
+      "order": 16,
+      "time": "1797624440",
+      "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+      "status": "SUCCESS",
+      "fee": "160886"
+    },
+    {
+      "hash": "ed8e62774c083665ba3ca387b74b45ed348a14cd3db86eddc0e1a27caddd9a64",
+      "ledger": 6320158,
+      "order": 21,
+      "time": "1797624445",
+      "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+      "status": "SUCCESS",
+      "fee": "160886"
+    },
+    {
+      "hash": "f56525898bc2051efbf5fca45d9d01219237a4f240c7a1850fb8698ed0e4c96e",
+      "ledger": 6320159,
+      "order": 15,
+      "time": "1797624450",
+      "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+      "status": "SUCCESS",
+      "fee": "160886"
+    },
+    {
+      "hash": "37d9383d3463d840a14f2ce62a488ed11715918d3b541e9fcb9b5c7a1b257aa5",
+      "ledger": 6320160,
+      "order": 30,
+      "time": "1797624455",
+      "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+      "status": "SUCCESS",
+      "fee": "160886"
+    }
+  ],
+  "fleet": {
+    "propose": {
+      "hash": "6b8e4815a71ed7e95978a2d04e9ae41b357ddfc5477c192669f26a12ad75e80c",
+      "ledger": 6320161,
+      "order": 18,
+      "time": "1797624460",
+      "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+      "status": "SUCCESS",
+      "fee": "153952"
+    },
+    "execute": {
+      "hash": "888c34be19bd0a75bd2f4eb44e0a869a92cb906564829f2a4947cf2f67e7c312",
+      "ledger": 6320168,
+      "order": 14,
+      "time": "1797624495",
+      "source": "GA7K5AHA2KSDGLPEB5ZVV247T7WD36SUC2K6WM2UVR6TE2WK4S2XIDDH",
+      "status": "SUCCESS",
+      "fee": "124129"
+    },
+    "fee": "124129",
+    "ledger": 6320168,
+    "versionsBefore": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "versionsAfter": [
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "direct": {
+    "upgrades": [
+      {
+        "hash": "f4376ee261f8e4a1372ffd27c0d50268c35258169853735d0c74440fcdc64c04",
+        "ledger": 6320169,
+        "order": 13,
+        "time": "1797624500",
+        "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+        "status": "SUCCESS",
+        "fee": "4446"
+      },
+      {
+        "hash": "21a36f772feb5f8cb91fb3a764248b9541a3fba0e57e193c00520e2c0855f69e",
+        "ledger": 6320170,
+        "order": 29,
+        "time": "1797624505",
+        "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+        "status": "SUCCESS",
+        "fee": "4446"
+      },
+      {
+        "hash": "b6cf26fdcabe22a81460f1370cca4ca06b38b1390e11c81e2deec4ae7838d2be",
+        "ledger": 6320171,
+        "order": 17,
+        "time": "1797624510",
+        "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+        "status": "SUCCESS",
+        "fee": "4446"
+      },
+      {
+        "hash": "c6977f1087d861d21cbf29432b1450888d229ba7d082c97777adc2e87ea8d62c",
+        "ledger": 6320172,
+        "order": 16,
+        "time": "1797624515",
+        "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+        "status": "SUCCESS",
+        "fee": "4446"
+      },
+      {
+        "hash": "aa099a3f2ce1e7841f8afd26e3a0ce5edd94b98dc914f5f2f6d21f20f65ef885",
+        "ledger": 6320173,
+        "order": 10,
+        "time": "1797624520",
+        "source": "GDFKVE3VZ6C4CYO6SEWPBR6ZXLCZRKDUHL36VQDYDNCET3FYJFU2BBQN",
+        "status": "SUCCESS",
+        "fee": "4446"
+      }
+    ],
+    "fees": [
+      "4446",
+      "4446",
+      "4446",
+      "4446",
+      "4446"
+    ],
+    "feeTotal": "22230",
+    "ledgers": [
+      6320169,
+      6320170,
+      6320171,
+      6320172,
+      6320173
+    ],
+    "firstLedger": 6320169,
+    "lastLedger": 6320173,
+    "versionsBefore": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "versionsAfterEach": [
+      [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    ]
+  },
+  "timestamps": {
+    "proposedAt": "1797624460",
+    "executeAfter": "1797624490",
+    "executedAt": "1797624495"
+  },
+  "summary": {
+    "upgradeTxsFleet": 1,
+    "upgradeTxsDirect": 5,
+    "mixedLedgers": 4
+  }
+}
